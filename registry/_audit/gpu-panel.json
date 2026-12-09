@@ -6,7 +6,7 @@
     "path": "gpu-panel",
     "sha": "e8d086abe104fd25c565a0123ed8b713ccf60f39"
   },
-  "auditedWith": "2.1.329",
+  "auditedWith": "2.1.340",
   "validate": {
     "success": true,
     "errors": [],

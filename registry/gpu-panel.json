@@ -43,15 +43,16 @@
     "The job field needs ~/.claude/statusline-jobs.txt, one pattern per line."
   ],
   "review": {
-    "date": "2026-11-20",
-    "by": "tom0266",
-    "claudeCode": "2.1.329",
+    "date": "2026-12-09",
+    "by": "k-mods",
+    "claudeCode": "2.1.340",
     "method": [
       "validate",
       "code-read"
     ],
     "findings": [
-      "작성자 본인이 등록한 항목이에요(자기 검토).",
+      "작성자 본인이 검토함 (자기 mod 등록)",
+      "2026-12-09 k-mods가 hooks 전체(register.tsx, lib.ts)를 다시 읽었어요. 작성자 검토 내용과 코드가 일치해요.",
       "네트워크 호출 없음($.http.fetch 미사용). 모델 호출 없음.",
       "외부 프로그램 실행: 10초마다 nvidia-smi와 ps, 30초마다 세션 기록 파일에서 제목을 찾는 grep. GPU 창이 열려 있을 때만 nvidia-smi --query-compute-apps와 ps로 카드별 사용 계정을 조회해요.",
       "파일 읽기: ~/.claude/statusline-jobs.txt(감시 패턴)와 현재 세션 기록 파일(세션 이름). 파일 쓰기 없음.",
@@ -60,7 +61,8 @@
       "gating 훅(command.run effort, agent.spawn, 옵션을 켰을 때의 ui.status)은 모두 .catch로 next(e)를 통과시켜요. 서브에이전트 생성을 막지 않아요.",
       "버튼은 /effort, /model 실행과 $.session.compact 호출이에요. 사용자가 눌렀을 때만 동작해요.",
       "env 읽기: HOME, USER. 기기 밖 데이터 전송 없음.",
-      "plugin.json에 network.hosts를 빈 목록으로 선언했어요. claude plugin validate --strict 통과."
+      "plugin.json에 network.hosts를 빈 목록으로 선언했어요. claude plugin validate --strict 통과.",
+      "프로그램은 셸 문자열 없이 인자 목록으로만 실행해요(nvidia-smi, ps, grep). 세션 기록 파일은 grep으로 customTitle, aiTitle 값만 뽑고 대화 본문은 읽지 않아요."
     ]
   },
   "settings": [

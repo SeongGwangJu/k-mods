@@ -49,7 +49,7 @@ claude plugin install gpu-panel@k-mods
 
 <details><summary>정적 분석 결과 (<code>claude plugin validate</code>)</summary>
 
-- 검사한 Claude Code: 2.1.329
+- 검사한 Claude Code: 2.1.340
 - 결과: 통과
 - 다루는 이벤트: `agent.spawn`, `command.run{command=effort}`, `command.run{command=gpu}`, `session.measure`, `session.start`, `ui.render{component=Pane, requestId=gpu-panel-detail} (default matcher key: plugin)`, `ui.render{component=PromptHint}`, `ui.status`
 - 부르는 API: `$.agent.list`, `$.clock.every`, `$.clock.now`, `$.command.register`, `$.command.run`, `$.env.get`, `$.fs.read`, `$.process.hookEnv`, `$.process.run`, `$.session.compact`, `$.session.info`, `$.session.model`, `$.session.usage`, `$.state.get`, `$.state.set`, `$.store.get`, `$.store.set`, `$.ui.open`, `$.ui.resolve`, `$.ui.toast`
@@ -59,12 +59,13 @@ claude plugin install gpu-panel@k-mods
 
 ## 검토 기록
 
-- 2026-11-20 · tom0266 · Claude Code 2.1.329 · 정적 검사, 코드 읽기
+- 2026-12-09 · k-mods · Claude Code 2.1.340 · 정적 검사, 코드 읽기
 - 이 항목은 위 커밋에 고정돼 있어요. 원본이 바뀌면 다시 검토한 뒤에 올려요.
 
-<details><summary>검토 노트 10개 (코드를 읽으며 확인한 것)</summary>
+<details><summary>검토 노트 12개 (코드를 읽으며 확인한 것)</summary>
 
-- 작성자 본인이 등록한 항목이에요(자기 검토).
+- 작성자 본인이 검토함 (자기 mod 등록)
+- 2026-12-09 k-mods가 hooks 전체(register.tsx, lib.ts)를 다시 읽었어요. 작성자 검토 내용과 코드가 일치해요.
 - 네트워크 호출 없음($.http.fetch 미사용). 모델 호출 없음.
 - 외부 프로그램 실행: 10초마다 nvidia-smi와 ps, 30초마다 세션 기록 파일에서 제목을 찾는 grep. GPU 창이 열려 있을 때만 nvidia-smi --query-compute-apps와 ps로 카드별 사용 계정을 조회해요.
 - 파일 읽기: ~/.claude/statusline-jobs.txt(감시 패턴)와 현재 세션 기록 파일(세션 이름). 파일 쓰기 없음.
@@ -74,6 +75,7 @@ claude plugin install gpu-panel@k-mods
 - 버튼은 /effort, /model 실행과 $.session.compact 호출이에요. 사용자가 눌렀을 때만 동작해요.
 - env 읽기: HOME, USER. 기기 밖 데이터 전송 없음.
 - plugin.json에 network.hosts를 빈 목록으로 선언했어요. claude plugin validate --strict 통과.
+- 프로그램은 셸 문자열 없이 인자 목록으로만 실행해요(nvidia-smi, ps, grep). 세션 기록 파일은 grep으로 customTitle, aiTitle 값만 뽑고 대화 본문은 읽지 않아요.
 
 </details>
 
